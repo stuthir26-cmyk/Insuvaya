@@ -25,7 +25,7 @@ function createInsuvayaForm() {
   form.addPageBreakItem().setTitle('About used needles / ಬಳಸಿದ ಸೂಜಿಗಳು');
 
   form.addMultipleChoiceItem().setTitle("How old is the person who takes the injection?\nಇಂಜೆಕ್ಷನ್ ತೆಗೆದುಕೊಳ್ಳುವವರ ವಯಸ್ಸು ಎಷ್ಟು?").setRequired(true)
-    .setChoiceValues(["Under 18 / 18ಕ್ಕಿಂತ ಕಡಿಮೆ", "18 to 39 / 18 ರಿಂದ 39", "40 to 59 / 40 ರಿಂದ 59", "60 or older / 60 ಅಥವಾ ಹೆಚ್ಚು"]);
+    .setChoiceValues(["Under 18 / 18ಕ್ಕಿಂತ ಕಡಿಮೆ", "18 to 39 / 18 ರಿಂದ 39", "40 to 59 / 40 ರಿಂದ 59", "60 to 69 / 60 ರಿಂದ 69", "70 or older / 70 ಅಥವಾ ಹೆಚ್ಚು"]);
 
   form.addMultipleChoiceItem().setTitle("What is the injection for?\nಯಾವ ಇಂಜೆಕ್ಷನ್?").setRequired(true)
     .setChoiceValues(["Insulin / ಇನ್ಸುಲಿನ್", "Weekly injection for diabetes or weight / ಮಧುಮೇಹ ಅಥವಾ ತೂಕಕ್ಕಾಗಿ ವಾರದ ಇಂಜೆಕ್ಷನ್", "Not sure / ಗೊತ್ತಿಲ್ಲ"]).showOtherOption(true);
@@ -53,6 +53,9 @@ function createInsuvayaForm() {
 
   form.addCheckboxItem().setTitle("If you had to carry a closed box of used needles back to a shop, what would make it difficult? Choose all that apply.\nಬಳಸಿದ ಸೂಜಿಗಳ ಮುಚ್ಚಿದ ಡಬ್ಬಿಯನ್ನು ಅಂಗಡಿಗೆ ಹಿಂತಿರುಗಿಸಬೇಕಾದರೆ ಏನು ಕಷ್ಟವಾಗಬಹುದು? ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆರಿಸಿ.").setRequired(true)
     .setChoiceValues(["The shop is far / ಅಂಗಡಿ ದೂರ", "I would forget / ಮರೆತುಹೋಗಬಹುದು", "I am afraid of a prick / ಸೂಜಿ ಚುಚ್ಚುವ ಭಯ", "I would feel embarrassed / ಮುಜುಗರವಾಗಬಹುದು", "The shop may refuse / ಅಂಗಡಿಯವರು ನಿರಾಕರಿಸಬಹುದು", "Nothing / ಯಾವುದೂ ಇಲ್ಲ"]).showOtherOption(true);
+
+  form.addMultipleChoiceItem().setTitle("Which language is easiest for the person who injects to read?\nಇಂಜೆಕ್ಷನ್ ತೆಗೆದುಕೊಳ್ಳುವವರಿಗೆ ಯಾವ ಭಾಷೆ ಓದಲು ಸುಲಭ?").setRequired(true)
+    .setChoiceValues(["Kannada / ಕನ್ನಡ", "English / ಇಂಗ್ಲಿಷ್", "Hindi / ಹಿಂದಿ", "Reading is difficult, listening is easier / ಓದುವುದು ಕಷ್ಟ, ಕೇಳುವುದು ಸುಲಭ"]).showOtherOption(true);
 
   form.addCheckboxItem().setTitle("Which of these does the person who injects do alone on a phone? Choose all that apply.\nಇಂಜೆಕ್ಷನ್ ತೆಗೆದುಕೊಳ್ಳುವವರು ಫೋನ್‌ನಲ್ಲಿ ಯಾವುದನ್ನು ತಾವೇ ಮಾಡುತ್ತಾರೆ? ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆರಿಸಿ.").setRequired(true)
     .setChoiceValues(["Phone calls / ಫೋನ್ ಕರೆ", "WhatsApp messages / ವಾಟ್ಸ್ಆ್ಯಪ್ ಸಂದೇಶ", "WhatsApp voice notes / ವಾಟ್ಸ್ಆ್ಯಪ್ ಧ್ವನಿ ಸಂದೇಶ", "UPI payments / ಯುಪಿಐ ಪಾವತಿ", "Needs help with the phone / ಫೋನ್ ಬಳಸಲು ಸಹಾಯ ಬೇಕು"]);
