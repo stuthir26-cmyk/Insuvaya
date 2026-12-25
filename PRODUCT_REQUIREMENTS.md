@@ -1,6 +1,6 @@
 # Product requirements: Insuvaya
 
-Version 1, 25 December 2026. Based on the [app and survey plan](Insuvaya_App_and_Survey_Plan.pdf) and the [work division](../WORK_DIVISION.md). Update it after the interviews.
+Version 1, 25 December 2026. Based on the app and survey plan and the [work division](README.md#work-division). Update it after the interviews.
 
 ## 1. Problem
 
