@@ -29,6 +29,8 @@ India has about 6 million [insulin users](https://www.biospectrumindia.com/featu
 - Reminders for one family member, if the user agrees
 - Pharmacy screen and box tracking
 
+See the [product requirements](PRODUCT_REQUIREMENTS.md) for the details.
+
 ## Tech stack
 
 | Part | Technology |
