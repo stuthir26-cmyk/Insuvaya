@@ -1,5 +1,7 @@
 // The button at the bottom of every screen. Siri's Layout shows it.
+import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "../language.jsx";
 import lines from "../voice-lines.json";
 
@@ -24,7 +26,8 @@ export default function ReadAloud({ voice, text }) {
     window.speechSynthesis?.cancel();
   }
   // Stop talking when the person changes the language or leaves the page.
-  useEffect(() => { setMissing(false); return stop; }, [lang, voice]);
+  // Layout gives this a new key each time, so it also starts fresh.
+  useEffect(() => stop, []);
 
   async function play() {
     stop();
@@ -43,8 +46,8 @@ export default function ReadAloud({ voice, text }) {
 
   return (
     <footer>
-      <button className="light" onClick={play}>{t("readAloud")}</button>
-      {missing && <p role="alert">{t("noVoice")}</p>}
+      <Button onClick={play}><Volume2 aria-hidden="true" />{t("readAloud")}</Button>
+      {missing && <p role="alert" className="mt-2">{t("noVoice")}</p>}
     </footer>
   );
 }
