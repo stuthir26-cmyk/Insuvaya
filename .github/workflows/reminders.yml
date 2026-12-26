@@ -1,0 +1,17 @@
+name: Daily reminders
+on:
+  schedule:
+    - cron: "30 3 * * *" # 03:30 UTC is 9:00 in the morning in India
+  workflow_dispatch: # adds a "Run workflow" button for the demo
+permissions: {}
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the server to send reminders
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail --retry 4 --retry-all-errors --max-time 120 \
+            -X POST -H "X-Cron-Secret: $CRON_SECRET" "$APP_URL/api/reminders/run"
