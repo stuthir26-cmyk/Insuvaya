@@ -1,0 +1,43 @@
+{
+  "home": {
+    "en": "Hello. There are four buttons. My box. Return my box. Ask a question. The red button is for help if a needle pricked someone.",
+    "kn": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿ ನಾಲ್ಕು ಬಟನ್‌ಗಳಿವೆ. ನನ್ನ ಡಬ್ಬಿ. ಡಬ್ಬಿ ಹಿಂತಿರುಗಿಸಿ. ಪ್ರಶ್ನೆ ಕೇಳಿ. ಸೂಜಿ ಚುಚ್ಚಿದರೆ ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ."
+  },
+  "link": {
+    "en": "This is your needle box. Choose how many needles you use in a week. Then press the green button.",
+    "kn": "ಇದು ನಿಮ್ಮ ಸೂಜಿ ಡಬ್ಬಿ. ವಾರಕ್ಕೆ ಎಷ್ಟು ಸೂಜಿ ಬಳಸುತ್ತೀರಿ ಎಂದು ಆರಿಸಿ. ಆಮೇಲೆ ಹಸಿರು ಬಟನ್ ಒತ್ತಿ."
+  },
+  "mybox": {
+    "en": "This page shows how full your box is. When the bar is nearly full, close the box and take it to a return shop.",
+    "kn": "ನಿಮ್ಮ ಡಬ್ಬಿ ಎಷ್ಟು ತುಂಬಿದೆ ಎಂದು ಈ ಪುಟ ತೋರಿಸುತ್ತದೆ. ಅದು ತುಂಬುತ್ತಾ ಬಂದಾಗ, ಡಬ್ಬಿ ಮುಚ್ಚಿ ಅಂಗಡಿಗೆ ಹಿಂತಿರುಗಿಸಿ."
+  },
+  "alert": {
+    "en": "Your needle box is almost full. Please close it and take it to your pharmacy.",
+    "kn": "ನಿಮ್ಮ ಸೂಜಿ ಡಬ್ಬಿ ತುಂಬುತ್ತಾ ಬಂದಿದೆ. ದಯವಿಟ್ಟು ಅದನ್ನು ಮುಚ್ಚಿ, ಔಷಧಿ ಅಂಗಡಿಗೆ ಹಿಂತಿರುಗಿಸಿ."
+  },
+  "shops": {
+    "en": "These shops take back closed needle boxes. Press Call to talk to the shop. Press Directions to see the way.",
+    "kn": "ಈ ಅಂಗಡಿಗಳು ಮುಚ್ಚಿದ ಸೂಜಿ ಡಬ್ಬಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ಮಾತನಾಡಲು ಕರೆ ಮಾಡಿ ಒತ್ತಿ. ದಾರಿ ನೋಡಲು ದಾರಿ ತೋರಿಸಿ ಒತ್ತಿ."
+  },
+  "remind": {
+    "en": "Press the green button to get a reminder on this phone. You can also send a link to one family member.",
+    "kn": "ಈ ಫೋನ್‌ನಲ್ಲಿ ನೆನಪಿಸಲು ಹಸಿರು ಬಟನ್ ಒತ್ತಿ. ಕುಟುಂಬದ ಒಬ್ಬರಿಗೆ ಲಿಂಕ್ ಕೂಡ ಕಳುಹಿಸಬಹುದು."
+  },
+  "helper": {
+    "en": "Your family member asked you to help them return their needle box. Press the green button to get the same reminder.",
+    "kn": "ಸೂಜಿ ಡಬ್ಬಿ ಹಿಂತಿರುಗಿಸಲು ನಿಮ್ಮ ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಹಾಯ ಕೇಳಿದ್ದಾರೆ. ಅದೇ ನೆನಪು ಪಡೆಯಲು ಹಸಿರು ಬಟನ್ ಒತ್ತಿ."
+  },
+  "trail": {
+    "en": "This page shows where your box is now.",
+    "kn": "ನಿಮ್ಮ ಡಬ್ಬಿ ಈಗ ಎಲ್ಲಿದೆ ಎಂದು ಈ ಪುಟ ತೋರಿಸುತ್ತದೆ."
+  },
+  "ask": {
+    "en": "Type a question about used needles or your box. Then press Send.",
+    "kn": "ಬಳಸಿದ ಸೂಜಿ ಅಥವಾ ಡಬ್ಬಿ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ. ಆಮೇಲೆ ಕಳುಹಿಸಿ ಒತ್ತಿ."
+  },
+  "prick": {
+    "human": true,
+    "en": "Wash the place with soap and water. Do not squeeze it, scrub it or put it in your mouth. Go to a hospital now. To call for help, press the red button.",
+    "kn": "ಆ ಜಾಗವನ್ನು ಸೋಪು ಮತ್ತು ನೀರಿನಿಂದ ತೊಳೆಯಿರಿ. ಹಿಂಡಬೇಡಿ, ಉಜ್ಜಬೇಡಿ, ಬಾಯಿಗೆ ಹಾಕಬೇಡಿ. ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಸಹಾಯಕ್ಕೆ ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ."
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "S1",
+    "name": { "en": "Demo Pharmacy 1", "kn": "ಡೆಮೊ ಔಷಧಿ ಅಂಗಡಿ 1" },
+    "address": "Manipal (sample entry, replace it)",
+    "phone": "+910000000001",
+    "lat": 13.3525,
+    "lng": 74.7868
+  },
+  {
+    "id": "S2",
+    "name": { "en": "Demo Pharmacy 2", "kn": "ಡೆಮೊ ಔಷಧಿ ಅಂಗಡಿ 2" },
+    "address": "Udupi (sample entry, replace it)",
+    "phone": "+910000000002",
+    "lat": 13.3409,
+    "lng": 74.7421
+  }
+]
