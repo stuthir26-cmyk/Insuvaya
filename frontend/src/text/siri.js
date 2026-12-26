@@ -23,6 +23,7 @@ export default {
     discountCode: "Your discount code. Show it at the shop.",
     discountUsed: "You have used this discount code.",
     prickTitle: "Pricked by a used needle?",
+    // prick1 to prick3 are not shown. A doctor has not approved them yet.
     prick1: "Wash the place with soap and water.",
     prick2: "Do not squeeze it, scrub it or put it in your mouth.",
     prick3: "Go to a hospital now. Some treatment works best within 2 hours.",
@@ -30,6 +31,52 @@ export default {
     hospital: "Nearest hospital",
     callFamily: "Call my family",
     faint: "If someone has fainted, is bleeding a lot or took too much medicine, call 108 now.",
+    // Home
+    homeLoading: "Checking your box...",
+    homeNoBox: "No box is linked yet. Scan the square code on your box.",
+    homeOffline: "You are not connected to the internet. The needle prick help still opens.",
+    homeProblem: "We could not check your box. Please try again.",
+    homeRetry: "Try again",
+    homeDaysToLine: "About {{days}} days until it reaches the line",
+    homeDue: "Almost full. Please return it.",
+    homeScan: "Scan my box",
+    homeAskTitle: "Questions about used needles?",
+    homeAskHint: "Ask how to store or return them, or how to use this app.",
+
+    // Scan my box
+    scanTitle: "Scan your box",
+    scanHint: "Point the phone at the square code on your box.",
+    scanOpen: "Open the camera",
+    scanDenied: "The camera is blocked. Press the sign next to the web address, allow the camera, then try again.",
+    scanNoCamera: "The camera did not open. You can type the code from your box below.",
+    scanInvalid: "This is not a code from our box. Please check the code on your box.",
+    scanTyped: "Or type the code printed on your box",
+    scanUse: "Use this code",
+    scanFound: "We found your box.",
+    scanContinue: "Continue",
+
+    // Return shops
+    shopsHint: "Call a shop, or see the way there.",
+    shopsNearest: "The nearest shop is first.",
+    shopsUseLocation: "Use my location",
+    shopsDenied: "Location is blocked. Press the sign next to the web address, allow location, then try again. The list below still works.",
+    shopsNone: "There are no return shops yet. Ask the pharmacy that gave you the box.",
+    shopsKm: "{{km}} km away",
+    demoShop: "Demo, not a real shop",
+    demoCode: "Demo code",
+
+    // Needle prick help
+    doctorText: "Doctor-approved text needed",
+    helpStep: "Step {{step}} of {{total}}",
+    helpNext: "Next step",
+    helpPrevious: "Previous step",
+
+    // Reminders
+    remindWhen: "The reminder comes when your box is almost full, not right away.",
+    remindBlocked: "Notifications are blocked. Press the sign next to the web address, allow notifications, then try again.",
+    phoneTitle: "Family phone number",
+    phoneHint: "This only adds a Call my family button to the needle prick page. It does not send reminders. The number stays on this phone.",
+    phoneSaved: "Saved. The needle prick page now has a Call my family button.",
   },
   kn: {
     back: "ಹಿಂದೆ",
@@ -54,6 +101,7 @@ export default {
     discountCode: "ನಿಮ್ಮ ರಿಯಾಯಿತಿ ಕೋಡ್. ಅಂಗಡಿಯಲ್ಲಿ ತೋರಿಸಿ.",
     discountUsed: "ಈ ರಿಯಾಯಿತಿ ಕೋಡ್ ಬಳಸಿದ್ದೀರಿ.",
     prickTitle: "ಬಳಸಿದ ಸೂಜಿ ಚುಚ್ಚಿತೇ?",
+    // prick1 to prick3 are not shown. A doctor has not approved them yet.
     prick1: "ಆ ಜಾಗವನ್ನು ಸೋಪು ಮತ್ತು ನೀರಿನಿಂದ ತೊಳೆಯಿರಿ.",
     prick2: "ಹಿಂಡಬೇಡಿ, ಉಜ್ಜಬೇಡಿ, ಬಾಯಿಗೆ ಹಾಕಬೇಡಿ.",
     prick3: "ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಕೆಲವು ಚಿಕಿತ್ಸೆ 2 ಗಂಟೆಯೊಳಗೆ ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
@@ -61,5 +109,51 @@ export default {
     hospital: "ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ",
     callFamily: "ಕುಟುಂಬಕ್ಕೆ ಕರೆ ಮಾಡಿ",
     faint: "ಯಾರಾದರೂ ಪ್ರಜ್ಞೆ ತಪ್ಪಿದ್ದರೆ, ತುಂಬಾ ರಕ್ತ ಬರುತ್ತಿದ್ದರೆ ಅಥವಾ ಔಷಧಿ ಹೆಚ್ಚಾಗಿದ್ದರೆ, ಈಗಲೇ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+    // Home. NEEDS REVIEW BY A KANNADA SPEAKER: every line below is new.
+    homeLoading: "ನಿಮ್ಮ ಡಬ್ಬಿ ನೋಡುತ್ತಿದ್ದೇವೆ...",
+    homeNoBox: "ಇನ್ನೂ ಡಬ್ಬಿ ಸೇರಿಸಿಲ್ಲ. ಡಬ್ಬಿಯ ಮೇಲಿನ ಚೌಕ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+    homeOffline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸೂಜಿ ಚುಚ್ಚಿದಾಗಿನ ಸಹಾಯ ಪುಟ ತೆರೆಯುತ್ತದೆ.",
+    homeProblem: "ನಿಮ್ಮ ಡಬ್ಬಿ ನೋಡಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    homeRetry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    homeDaysToLine: "ಗೆರೆ ತಲುಪಲು ಸುಮಾರು {{days}} ದಿನ ಇದೆ",
+    homeDue: "ಡಬ್ಬಿ ತುಂಬುತ್ತಾ ಬಂದಿದೆ. ಹಿಂತಿರುಗಿಸಿ.",
+    homeScan: "ನನ್ನ ಡಬ್ಬಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+    homeAskTitle: "ಬಳಸಿದ ಸೂಜಿ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಇದೆಯೇ?",
+    homeAskHint: "ಸೂಜಿ ಇಡುವುದು, ಹಿಂತಿರುಗಿಸುವುದು ಅಥವಾ ಈ ಆ್ಯಪ್ ಬಳಸುವುದರ ಬಗ್ಗೆ ಕೇಳಿ.",
+
+    // Scan my box. NEEDS REVIEW BY A KANNADA SPEAKER, down to the end of this list.
+    scanTitle: "ಡಬ್ಬಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+    scanHint: "ಡಬ್ಬಿಯ ಮೇಲಿನ ಚೌಕ ಕೋಡ್‌ಗೆ ಫೋನ್ ಹಿಡಿಯಿರಿ.",
+    scanOpen: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ",
+    scanDenied: "ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ಇಲ್ಲ. ವೆಬ್ ವಿಳಾಸದ ಪಕ್ಕದ ಗುರುತು ಒತ್ತಿ, ಅನುಮತಿ ಕೊಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    scanNoCamera: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಿಲ್ಲ. ಡಬ್ಬಿಯ ಮೇಲಿನ ಕೋಡ್ ಕೆಳಗೆ ಬರೆಯಿರಿ.",
+    scanInvalid: "ಇದು ನಮ್ಮ ಡಬ್ಬಿಯ ಕೋಡ್ ಅಲ್ಲ. ಡಬ್ಬಿಯ ಮೇಲಿನ ಕೋಡ್ ನೋಡಿ.",
+    scanTyped: "ಅಥವಾ ಡಬ್ಬಿಯ ಮೇಲಿನ ಕೋಡ್ ಬರೆಯಿರಿ",
+    scanUse: "ಈ ಕೋಡ್ ಬಳಸಿ",
+    scanFound: "ನಿಮ್ಮ ಡಬ್ಬಿ ಸಿಕ್ಕಿತು.",
+    scanContinue: "ಮುಂದುವರಿಸಿ",
+
+    // Return shops
+    shopsHint: "ಅಂಗಡಿಗೆ ಕರೆ ಮಾಡಿ, ಅಥವಾ ದಾರಿ ನೋಡಿ.",
+    shopsNearest: "ಹತ್ತಿರದ ಅಂಗಡಿ ಮೊದಲು ಇದೆ.",
+    shopsUseLocation: "ನಾನಿರುವ ಸ್ಥಳ ಬಳಸಿ",
+    shopsDenied: "ಸ್ಥಳ ನೋಡಲು ಅನುಮತಿ ಇಲ್ಲ. ವೆಬ್ ವಿಳಾಸದ ಪಕ್ಕದ ಗುರುತು ಒತ್ತಿ, ಅನುಮತಿ ಕೊಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಕೆಳಗಿನ ಪಟ್ಟಿ ಬಳಸಬಹುದು.",
+    shopsNone: "ಇನ್ನೂ ಅಂಗಡಿಗಳಿಲ್ಲ. ಡಬ್ಬಿ ಕೊಟ್ಟ ಔಷಧಿ ಅಂಗಡಿಯಲ್ಲಿ ಕೇಳಿ.",
+    shopsKm: "{{km}} ಕಿ.ಮೀ. ದೂರ",
+    demoShop: "ಡೆಮೊ, ನಿಜವಾದ ಅಂಗಡಿ ಅಲ್ಲ",
+    demoCode: "ಡೆಮೊ ಕೋಡ್",
+
+    // Needle prick help
+    doctorText: "ವೈದ್ಯರು ಒಪ್ಪಿದ ಪಠ್ಯ ಬೇಕು",
+    helpStep: "ಹಂತ {{step}} / {{total}}",
+    helpNext: "ಮುಂದಿನ ಹಂತ",
+    helpPrevious: "ಹಿಂದಿನ ಹಂತ",
+
+    // Reminders
+    remindWhen: "ಡಬ್ಬಿ ತುಂಬುತ್ತಾ ಬಂದಾಗ ನೆನಪು ಬರುತ್ತದೆ, ಈಗಲೇ ಅಲ್ಲ.",
+    remindBlocked: "ನೋಟಿಫಿಕೇಶನ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ. ವೆಬ್ ವಿಳಾಸದ ಪಕ್ಕದ ಗುರುತು ಒತ್ತಿ, ಅನುಮತಿ ಕೊಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    phoneTitle: "ಕುಟುಂಬದವರ ಫೋನ್ ನಂಬರ್",
+    phoneHint: "ಇದು ಸೂಜಿ ಚುಚ್ಚಿದಾಗಿನ ಸಹಾಯ ಪುಟದಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಕರೆ ಮಾಡುವ ಬಟನ್ ಸೇರಿಸುತ್ತದೆ. ನೆನಪು ಕಳುಹಿಸುವುದಿಲ್ಲ. ನಂಬರ್ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.",
+    phoneSaved: "ಉಳಿಸಲಾಗಿದೆ. ಸಹಾಯ ಪುಟದಲ್ಲಿ ಈಗ ಕುಟುಂಬಕ್ಕೆ ಕರೆ ಮಾಡುವ ಬಟನ್ ಇದೆ.",
   },
 };

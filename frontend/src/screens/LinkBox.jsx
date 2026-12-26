@@ -1,8 +1,12 @@
 // Opens when someone scans the QR code on a box.
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { api, saveToken } from "../api.js";
 import Layout from "../components/Layout.jsx";
+import NeedleBox from "../components/NeedleBox.jsx";
+import Note from "../components/Note.jsx";
 import { useLanguage } from "../language.jsx";
 
 export const path = "/b/:code";
@@ -30,15 +34,16 @@ export default function LinkBox() {
   }
 
   return (
-    <Layout title={t("linkTitle")} voice="link">
-      <p>{t("linkQuestion")}</p>
-      <div className="stepper">
-        <button className="light" onClick={() => setNeedles(Math.max(1, needles - 1))}>{t("less")}</button>
-        <strong>{needles}</strong>
-        <button className="light" onClick={() => setNeedles(Math.min(70, needles + 1))}>{t("more")}</button>
+    <Layout title={t("linkTitle")} voice="link"
+            hero={<NeedleBox className="mx-auto w-36" fill={0} />}>
+      <h2>{t("linkQuestion")}</h2>
+      <p className="text-center text-count font-bold" aria-live="polite">{needles}</p>
+      <div className="grid grid-cols-2 gap-4">
+        <Button className="justify-center px-3" onClick={() => setNeedles(Math.max(1, needles - 1))}><Minus aria-hidden="true" />{t("less")}</Button>
+        <Button className="justify-center px-3" onClick={() => setNeedles(Math.min(70, needles + 1))}><Plus aria-hidden="true" />{t("more")}</Button>
       </div>
-      <button onClick={link}>{t("linkButton")}</button>
-      {problem && <p role="alert">{t(problem)}</p>}
+      {problem && <Note key={problem}>{t(problem)}</Note>}
+      <Button variant="main" onClick={link}><ArrowRight aria-hidden="true" />{t("linkButton")}</Button>
     </Layout>
   );
 }

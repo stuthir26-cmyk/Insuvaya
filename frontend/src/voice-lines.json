@@ -4,8 +4,8 @@
     "kn": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿ ನಾಲ್ಕು ಬಟನ್‌ಗಳಿವೆ. ನನ್ನ ಡಬ್ಬಿ. ಡಬ್ಬಿ ಹಿಂತಿರುಗಿಸಿ. ಪ್ರಶ್ನೆ ಕೇಳಿ. ಸೂಜಿ ಚುಚ್ಚಿದರೆ ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ."
   },
   "link": {
-    "en": "This is your needle box. Choose how many needles you use in a week. Then press the green button.",
-    "kn": "ಇದು ನಿಮ್ಮ ಸೂಜಿ ಡಬ್ಬಿ. ವಾರಕ್ಕೆ ಎಷ್ಟು ಸೂಜಿ ಬಳಸುತ್ತೀರಿ ಎಂದು ಆರಿಸಿ. ಆಮೇಲೆ ಹಸಿರು ಬಟನ್ ಒತ್ತಿ."
+    "en": "This is your needle box. Choose how many needles you use in a week. Then press the golden button.",
+    "kn": "ಇದು ನಿಮ್ಮ ಸೂಜಿ ಡಬ್ಬಿ. ವಾರಕ್ಕೆ ಎಷ್ಟು ಸೂಜಿ ಬಳಸುತ್ತೀರಿ ಎಂದು ಆರಿಸಿ. ಆಮೇಲೆ ಚಿನ್ನದ ಬಣ್ಣದ ಬಟನ್ ಒತ್ತಿ."
   },
   "mybox": {
     "en": "This page shows how full your box is. When the bar is nearly full, close the box and take it to a return shop.",
@@ -20,12 +20,12 @@
     "kn": "ಈ ಅಂಗಡಿಗಳು ಮುಚ್ಚಿದ ಸೂಜಿ ಡಬ್ಬಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ಮಾತನಾಡಲು ಕರೆ ಮಾಡಿ ಒತ್ತಿ. ದಾರಿ ನೋಡಲು ದಾರಿ ತೋರಿಸಿ ಒತ್ತಿ."
   },
   "remind": {
-    "en": "Press the green button to get a reminder on this phone. You can also send a link to one family member.",
-    "kn": "ಈ ಫೋನ್‌ನಲ್ಲಿ ನೆನಪಿಸಲು ಹಸಿರು ಬಟನ್ ಒತ್ತಿ. ಕುಟುಂಬದ ಒಬ್ಬರಿಗೆ ಲಿಂಕ್ ಕೂಡ ಕಳುಹಿಸಬಹುದು."
+    "en": "Press the golden button to get a reminder on this phone. You can also send a link to one family member.",
+    "kn": "ಈ ಫೋನ್‌ನಲ್ಲಿ ನೆನಪಿಸಲು ಚಿನ್ನದ ಬಣ್ಣದ ಬಟನ್ ಒತ್ತಿ. ಕುಟುಂಬದ ಒಬ್ಬರಿಗೆ ಲಿಂಕ್ ಕೂಡ ಕಳುಹಿಸಬಹುದು."
   },
   "helper": {
-    "en": "Your family member asked you to help them return their needle box. Press the green button to get the same reminder.",
-    "kn": "ಸೂಜಿ ಡಬ್ಬಿ ಹಿಂತಿರುಗಿಸಲು ನಿಮ್ಮ ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಹಾಯ ಕೇಳಿದ್ದಾರೆ. ಅದೇ ನೆನಪು ಪಡೆಯಲು ಹಸಿರು ಬಟನ್ ಒತ್ತಿ."
+    "en": "Your family member asked you to help them return their needle box. Press the golden button to get the same reminder.",
+    "kn": "ಸೂಜಿ ಡಬ್ಬಿ ಹಿಂತಿರುಗಿಸಲು ನಿಮ್ಮ ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಹಾಯ ಕೇಳಿದ್ದಾರೆ. ಅದೇ ನೆನಪು ಪಡೆಯಲು ಚಿನ್ನದ ಬಣ್ಣದ ಬಟನ್ ಒತ್ತಿ."
   },
   "trail": {
     "en": "This page shows where your box is now.",

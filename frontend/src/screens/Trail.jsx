@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Layout from "../components/Layout.jsx";
+import Note from "../components/Note.jsx";
+import Reveal from "../components/Reveal.jsx";
 import { useLanguage } from "../language.jsx";
 
 export const path = "/trail";
@@ -19,10 +21,13 @@ export default function Trail() {
   const date = (at) => new Date(at).toLocaleDateString(`${lang}-IN`, { day: "numeric", month: "long" });
   return (
     <Layout title={t("seeTrail")} back="/my-box" voice="trail">
-      {problem && <p role="alert">{t(problem)}</p>}
-      <ol>
+      {problem && <Note>{t(problem)}</Note>}
+      <ol className="ml-3 border-l-4 border-tide">
         {events.map((line) => (
-          <li key={line.at}>{t(`trail_${line.event}`)}<br /><strong>{date(line.at)}</strong></li>
+          <Reveal as="li" className="relative pb-8 pl-7 last:pb-0" key={`${line.event}-${line.at}`}>
+            <span aria-hidden="true" className="gold absolute top-1 -left-[14px] size-6 rounded-full" />
+            {t(`trail_${line.event}`)}<br /><strong>{date(line.at)}</strong>
+          </Reveal>
         ))}
       </ol>
     </Layout>

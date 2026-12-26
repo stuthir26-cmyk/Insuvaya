@@ -1,7 +1,11 @@
 // The family member opens this from the WhatsApp link and agrees.
+import { Bell } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import Layout from "../components/Layout.jsx";
+import NeedleBox from "../components/NeedleBox.jsx";
+import Note from "../components/Note.jsx";
 import { useLanguage } from "../language.jsx";
 import { turnOnNotifications } from "../notifications.js";
 import lines from "../voice-lines.json";
@@ -24,10 +28,13 @@ export default function HelperJoin() {
   }
 
   return (
-    <Layout title={t("helperTitle")} back={null} voice="helper">
+    <Layout title={t("helperTitle")} back={null} voice="helper"
+            hero={<NeedleBox className="mx-auto w-36" fill={0.75} />}>
       <p>{lines.helper[lang]}</p>
-      <button onClick={join}>{t("helperAgree")}</button>
-      {note && <p role="status" className="card">{t(note)}</p>}
+      {note && <Note key={note} good={note === "remindOn"}>{t(note === "notAllowed" ? "remindBlocked" : note)}</Note>}
+      <Button variant="main" onClick={join}>
+        <Bell aria-hidden="true" />{t(note === "notAllowed" ? "homeRetry" : "helperAgree")}
+      </Button>
     </Layout>
   );
 }

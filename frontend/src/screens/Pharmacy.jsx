@@ -1,33 +1,17 @@
 // The pharmacist's screen: sign in, scan a box, give the discount, hand over.
-import QrScanner from "qr-scanner";
-import { useEffect, useRef, useState } from "react";
+import { Camera, CameraOff, Check, LogIn, TicketCheck, Truck } from "lucide-react";
+import { Suspense, lazy, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { api } from "../api.js";
+import { boxCode } from "../boxCode.js";
+import Discount from "../components/Discount.jsx";
 import Layout from "../components/Layout.jsx";
+import Note from "../components/Note.jsx";
 import { useLanguage } from "../language.jsx";
 
+const CodeScanner = lazy(() => import("../components/CodeScanner.jsx"));
+
 export const path = "/pharmacy";
-
-// The QR holds a link such as https://site/b/ABCD2345. We need the last part.
-const boxCode = (text) => text.trim().split("/").pop().toUpperCase();
-
-// Look at the whole camera picture, made smaller so that it stays fast.
-const wholePicture = ({ videoWidth: width, videoHeight: height }) => ({
-  x: 0, y: 0, width, height,
-  downScaledWidth: 800, downScaledHeight: Math.round((800 * height) / width),
-});
-
-function Scanner({ onCode, onProblem }) {
-  const video = useRef(null);
-  useEffect(() => {
-    const scanner = new QrScanner(video.current, (result) => {
-      scanner.stop();
-      onCode(boxCode(result.data));
-    }, { calculateScanRegion: wholePicture });
-    scanner.start().catch(onProblem);
-    return () => scanner.destroy();
-  }, []);
-  return <video ref={video} playsInline muted />;
-}
 
 export default function Pharmacy() {
   const { t } = useLanguage();
@@ -63,12 +47,12 @@ export default function Pharmacy() {
     event.preventDefault();
     setDiscount("");
     run(async () => {
-      const reply = await call(`/pharmacy/boxes/${encodeURIComponent(boxCode(box))}/receive`, "POST");
+      const reply = await call(`/pharmacy/boxes/${encodeURIComponent(boxCode(box) ?? box.trim())}/receive`, "POST");
       setDiscount(reply.discount);
       setBox("");
     }, { 404: "boxUnknown", 409: "boxNotReady" });
   };
-  const useVoucher = (event) => {
+  const redeem = (event) => {
     event.preventDefault();
     run(async () => {
       await call(`/pharmacy/discounts/${encodeURIComponent(voucher.trim())}/use`, "POST");
@@ -81,50 +65,62 @@ export default function Pharmacy() {
     setNote("handedOver");
   });
 
+  function scanned(text) {
+    const code = boxCode(text);
+    setScanning(false);
+    setNote(code ? "" : "boxUnknown");
+    if (code) setBox(code);
+  }
+
+  const good = note === "voucherOk" || note === "handedOver";
+  const message = note && <Note key={note} good={good}>{t(note)}</Note>;
+
   if (!signedIn) {
     return (
       <Layout title={t("pharmacyTitle")} back={null}>
-        <form onSubmit={signIn}>
+        {message}
+        <form className="grid gap-3" onSubmit={signIn}>
           <label htmlFor="shop">{t("shopId")}</label>
-          <input id="shop" required value={shop.id}
+          <input id="shop" className="field" required value={shop.id}
                  onChange={(e) => setShop({ ...shop, id: e.target.value.trim().toUpperCase() })} />
           <label htmlFor="pin">{t("pin")}</label>
-          <input id="pin" type="password" inputMode="numeric" required value={shop.pin}
+          <input id="pin" className="field" type="password" inputMode="numeric" required value={shop.pin}
                  onChange={(e) => setShop({ ...shop, pin: e.target.value })} />
-          <button>{t("signIn")}</button>
+          <Button variant="main"><LogIn aria-hidden="true" />{t("signIn")}</Button>
         </form>
-        {note && <p role="alert">{t(note)}</p>}
       </Layout>
     );
   }
 
   return (
-    <Layout title={t("pharmacyTitle")} back={null}>
-      {note && <p role="alert" className="card">{t(note)}</p>}
-      {discount && (
-        <p className="card">{t("giveDiscount")}<br /><strong className="code">{discount}</strong></p>
-      )}
-
-      {scanning && (
-        <Scanner onCode={(code) => { setBox(code); setScanning(false); }}
-                 onProblem={() => { setScanning(false); setNote("noCamera"); }} />
-      )}
-      <button onClick={() => setScanning(!scanning)}>{t(scanning ? "stopScan" : "scanBox")}</button>
-      <form onSubmit={receive}>
+    <Layout key="counter" title={t("pharmacyTitle")} back={null}
+            hero={scanning && (
+              <Suspense fallback={<p>{t("thinking")}</p>}>
+                <CodeScanner onText={scanned} onProblem={() => { setScanning(false); setNote("noCamera"); }} />
+              </Suspense>
+            )}>
+      {message}
+      {discount && <Discount code={discount} label={t("giveDiscount")} />}
+      <Button variant={box ? "pearl" : "main"} onClick={() => setScanning(!scanning)}>
+        {scanning ? <CameraOff aria-hidden="true" /> : <Camera aria-hidden="true" />}{t(scanning ? "stopScan" : "scanBox")}
+      </Button>
+      <form className="grid gap-3" onSubmit={receive}>
         <label htmlFor="box">{t("boxCode")}</label>
-        <input id="box" required value={box} onChange={(e) => setBox(e.target.value)} />
-        <button>{t("markReceived")}</button>
+        <input id="box" className="field" required value={box} onChange={(e) => setBox(e.target.value)} />
+        <Button variant={box ? "main" : "pearl"}><Check aria-hidden="true" />{t("markReceived")}</Button>
       </form>
 
-      <form onSubmit={useVoucher}>
+      <form className="pearl mt-4 grid gap-3 rounded-[28px] p-5" onSubmit={redeem}>
         <label htmlFor="voucher">{t("voucherCode")}</label>
-        <input id="voucher" required value={voucher} onChange={(e) => setVoucher(e.target.value)} />
-        <button className="light">{t("useVoucher")}</button>
+        <input id="voucher" className="field" required value={voucher} onChange={(e) => setVoucher(e.target.value)} />
+        <Button><TicketCheck aria-hidden="true" />{t("useVoucher")}</Button>
       </form>
 
-      <h2>{t("boxesHere")}: {waiting.length}</h2>
-      <ul>{waiting.map((code) => <li key={code}>{code}</li>)}</ul>
-      {waiting.length > 0 && <button className="light" onClick={handOver}>{t("handOver")}</button>}
+      <section className="mt-4 grid gap-3">
+        <h2>{t("boxesHere")}: {waiting.length}</h2>
+        <ul>{waiting.map((code) => <li key={code} className="border-b-2 border-line/40 py-3 tracking-wider">{code}</li>)}</ul>
+        {waiting.length > 0 && <Button onClick={handOver}><Truck aria-hidden="true" />{t("handOver")}</Button>}
+      </section>
     </Layout>
   );
 }

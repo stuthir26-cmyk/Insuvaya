@@ -1,7 +1,10 @@
 // Turn on reminders for this phone and for one family member.
+import { Bell, BellOff, MessageCircle, RotateCw, Users } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { api } from "../api.js";
 import Layout from "../components/Layout.jsx";
+import Note from "../components/Note.jsx";
 import { useLanguage } from "../language.jsx";
 import { turnOnNotifications } from "../notifications.js";
 
@@ -11,6 +14,7 @@ const PHONE = "insuvaya.familyPhone"; // stays on this phone, never sent to us
 export default function RemindMe() {
   const { t, lang } = useLanguage();
   const [note, setNote] = useState("");
+  const [saved, setSaved] = useState(false);
   const [invite, setInvite] = useState("");
   const [number, setNumber] = useState(localStorage.getItem(PHONE) || "");
 
@@ -39,22 +43,33 @@ export default function RemindMe() {
     event.preventDefault();
     if (number) localStorage.setItem(PHONE, number);
     else localStorage.removeItem(PHONE);
-    setNote("saved");
+    setSaved(true);
   }
 
+  const good = ["remindOn", "inviteReady", "helperStopped"].includes(note);
+  const blocked = note === "notAllowed";
   return (
-    <Layout title={t("remindUs")} back="/my-box" voice="remind">
-      {note && <p role="status" className="card">{t(note)}</p>}
-      <button onClick={run(() => turnOnNotifications("/push/me", lang), "remindOn")}>{t("remindMe")}</button>
+    <Layout title={t("remindUs")} back="/my-box" voice="remind" hero={<p>{t("remindWhen")}</p>}>
+      {note && <Note key={note} good={good}>{t(blocked ? "remindBlocked" : note)}</Note>}
+      <Button variant="main" onClick={run(() => turnOnNotifications("/push/me", lang), "remindOn")}>
+        {blocked ? <RotateCw aria-hidden="true" /> : <Bell aria-hidden="true" />}
+        {t(blocked ? "homeRetry" : "remindMe")}
+      </Button>
       {invite
-        ? <a className="button" href={invite} target="_blank" rel="noreferrer">{t("sendWhatsApp")}</a>
-        : <button className="light" onClick={run(makeInvite, "inviteReady")}>{t("remindFamily")}</button>}
-      <button className="light" onClick={run(stopHelper, "helperStopped")}>{t("stopFamily")}</button>
-      <form onSubmit={saveNumber}>
-        <label htmlFor="family">{t("familyNumber")}</label>
-        <input id="family" type="tel" pattern="[0-9+ ]*" value={number}
-               onChange={(event) => setNumber(event.target.value)} />
-        <button className="light">{t("save")}</button>
+        ? (
+          <Button asChild>
+            <a href={invite} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />{t("sendWhatsApp")}</a>
+          </Button>
+        )
+        : <Button onClick={run(makeInvite, "inviteReady")}><Users aria-hidden="true" />{t("remindFamily")}</Button>}
+      <Button onClick={run(stopHelper, "helperStopped")}><BellOff aria-hidden="true" />{t("stopFamily")}</Button>
+      <form className="pearl mt-4 grid gap-3 rounded-[28px] p-5" onSubmit={saveNumber}>
+        <h2><label htmlFor="family">{t("phoneTitle")}</label></h2>
+        <p id="family-hint">{t("phoneHint")}</p>
+        <input id="family" className="field" type="tel" pattern="[0-9+ ]*" aria-describedby="family-hint" value={number}
+               onChange={(event) => { setNumber(event.target.value); setSaved(false); }} />
+        <Button>{t("save")}</Button>
+        {saved && <Note good>{t(number ? "phoneSaved" : "saved")}</Note>}
       </form>
     </Layout>
   );

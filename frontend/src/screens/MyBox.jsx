@@ -1,62 +1,67 @@
-// Shows how full the box is, using Nimit's, Satya's and Stuthi's data.
+// How full the box is and what to do next, using Nimit's, Satya's and Stuthi's data.
+import { Bell, CalendarClock, Check, PackageCheck, QrCode, RotateCw, Route, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { api } from "../api.js";
+import BoxStatus from "../components/BoxStatus.jsx";
+import Discount from "../components/Discount.jsx";
 import Layout from "../components/Layout.jsx";
+import Note from "../components/Note.jsx";
 import { useLanguage } from "../language.jsx";
+import { readBox } from "../readBox.js";
 
 export const path = "/my-box";
 
 export default function MyBox() {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const [box, setBox] = useState();
-  const [level, setLevel] = useState();
+  const [box, setBox] = useState({ state: "loading" });
   const [discount, setDiscount] = useState();
-  const [problem, setProblem] = useState("");
+  const [note, setNote] = useState("");
 
   useEffect(() => {
-    api("/my-box").then(setBox).catch((error) =>
-      setProblem(error.status === 401 ? "noBox" : "tryAgain"));
-    // These two arrive with Satya's and Stuthi's parts. Until then, skip them.
-    api("/reminders/status").then(setLevel).catch(() => {});
-    api("/my-discount").then(setDiscount).catch(() => {});
+    readBox().then(setBox);
+    api("/my-discount").then(setDiscount).catch(() => {}); // most people have none yet
   }, []);
+  const retry = () => { setBox({ state: "loading" }); readBox().then(setBox); };
 
-  async function fullNow() {
+  // choice is returned, tomorrow or full-now
+  async function tell(choice) {
     try {
-      await api("/reminders/full-now", { method: "POST" });
-      navigate("/alert");
+      await api(`/reminders/${choice}`, { method: "POST" });
+      if (choice === "full-now") navigate("/alert");
+      else setNote(choice);
     } catch {
-      setProblem("tryAgain");
+      setNote("tryAgain");
     }
   }
 
-  const returned = box && box.status !== "given";
+  const { state, level } = box;
   return (
-    <Layout title={t("myBox")} voice="mybox">
-      {problem && <p role="alert">{t(problem)}</p>}
-      {returned && <p className="card">{t("thankYou")}</p>}
-      {discount?.code && (
-        <p className="card">{t(discount.used ? "discountUsed" : "discountCode")}<br />
-          <strong className="code">{discount.code}</strong></p>
+    <Layout title={t("myBox")} voice="mybox" hero={<BoxStatus box={box} />}>
+      {note && <Note key={note} good={note !== "tryAgain"}>{t(note)}</Note>}
+      {discount?.code && <Discount {...discount} />}
+      {(state === "offline" || state === "problem") && (
+        <Button variant="main" onClick={retry}><RotateCw aria-hidden="true" />{t("homeRetry")}</Button>
       )}
-      {box && !returned && (
+      {state === "noBox" && (
+        <Button asChild variant="main"><Link to="/scan"><QrCode aria-hidden="true" />{t("homeScan")}</Link></Button>
+      )}
+      {state === "linked" && (
         <>
-          {level && (
-            <>
-              <p>{t("needlesUsed")}: <strong>{level.used} / {level.capacity}</strong></p>
-              <progress max={level.capacity} value={level.used} aria-label={t("needlesUsed")} />
-              <p>{level.due ? t("timeToReturn") : <>{t("daysLeft")}: <strong>{level.days_left}</strong></>}</p>
-            </>
-          )}
-          <Link className="button" to="/shops">{t("findShop")}</Link>
-          <Link className="button light" to="/remind-me">{t("remindUs")}</Link>
-          <button className="light" onClick={fullNow}>{t("fullNow")}</button>
-          <p>{t("keepSafe")}</p>
+          <Button asChild variant="main"><Link to="/shops"><Store aria-hidden="true" />{t("findShop")}</Link></Button>
+          <Button onClick={() => tell("returned")}><Check aria-hidden="true" />{t("iReturned")}</Button>
+          {level.due
+            ? <Button onClick={() => tell("tomorrow")}><CalendarClock aria-hidden="true" />{t("remindTomorrow")}</Button>
+            : <Button onClick={() => tell("full-now")}><PackageCheck aria-hidden="true" />{t("fullNow")}</Button>}
+          <Button asChild><Link to="/remind-me"><Bell aria-hidden="true" />{t("remindUs")}</Link></Button>
         </>
       )}
-      {box && <Link className="button light" to="/trail">{t("seeTrail")}</Link>}
+      {(state === "linked" || state === "returned") && (
+        <Button asChild><Link to="/trail"><Route aria-hidden="true" />{t("seeTrail")}</Link></Button>
+      )}
+      {state === "linked" && <p>{t("keepSafe")}</p>}
     </Layout>
   );
 }
