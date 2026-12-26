@@ -41,13 +41,14 @@ export default function Ask() {
 
   return (
     <Layout title={t("askTitle")} voice="ask" voiceText={lastReply} hero={<p>{t("askHint")}</p>}>
+      {chat.length === 0 && <h2>{t("askTry")}</h2>}
       {chat.length === 0 && ["example1", "example2"].map((key) => (
         <Button key={key} onClick={() => ask(t(key))}><MessageCircle aria-hidden="true" />{t(key)}</Button>
       ))}
       <div aria-live="polite" className="grid gap-4 empty:hidden">
         {chat.map((line, i) => (
-          <div key={i} className={`shown max-w-[88%] rounded-[24px] p-4 ${line.from === "me"
-            ? "ml-auto rounded-br-md bg-tide text-white" : "pearl mr-auto rounded-bl-md"}`}>
+          <div key={i} className={`shown max-w-[88%] rounded-[20px] p-4 ${line.from === "me"
+            ? "ml-auto rounded-br-md bg-blue text-white" : "pearl mr-auto rounded-bl-md"}`}>
             {line.text}
             {line.opens && <Button asChild className="mt-3"><Link to={line.opens}>{t("open")}</Link></Button>}
           </div>
@@ -55,7 +56,7 @@ export default function Ask() {
         {busy && (
           <p className="flex items-center gap-3">
             <span className="typing flex gap-1" aria-hidden="true">
-              <i className="size-3 rounded-full bg-tide" /><i className="size-3 rounded-full bg-tide" /><i className="size-3 rounded-full bg-tide" />
+              <i className="size-3 rounded-full bg-blue" /><i className="size-3 rounded-full bg-blue" /><i className="size-3 rounded-full bg-blue" />
             </span>
             {t("thinking")}
           </p>

@@ -16,8 +16,12 @@ export default function PrickHelp() {
   const [step, setStep] = useState(0);
   const familyPhone = localStorage.getItem("insuvaya.familyPhone");
   return (
-    <Layout title={t("prickTitle")} voice="prick" hero={<p>{t("faint")}</p>}>
-      <Button asChild variant="help"><a href="tel:108"><Phone aria-hidden="true" />{t("call108")}</a></Button>
+    <Layout title={t("prickTitle")} voice="prick">
+      <section className="rounded-[20px] bg-blush p-5 shadow-[inset_0_0_0_2px_#a81c16]">
+        <h2 className="text-red">{t("helpCallWhen")}</h2>
+        <p className="mt-1 mb-4">{t("faint")}</p>
+        <Button asChild variant="call"><a href="tel:108"><Phone aria-hidden="true" />{t("call108")}</a></Button>
+      </section>
       <Button asChild>
         <a target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=hospital+near+me">
           <Hospital aria-hidden="true" />{t("hospital")}
@@ -26,10 +30,14 @@ export default function PrickHelp() {
       {familyPhone && (
         <Button asChild><a href={`tel:${familyPhone}`}><Users aria-hidden="true" />{t("callFamily")}</a></Button>
       )}
-      <section className="pearl rounded-[28px] p-5">
-        <div key={step} className="shown" aria-live="polite">
-          <h2>{t("helpStep", { step: step + 1, total: STEPS.length })}</h2>
-          <p className="mt-2 mb-4 text-button">{t(STEPS[step])}</p>
+      <section className="pearl rounded-[20px] p-4">
+        <h2>{t("helpSteps")}</h2>
+        <div key={step} className="shown my-4 flex items-start gap-4" aria-live="polite">
+          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue font-bold text-white">{step + 1}</span>
+          <div>
+            <p className="text-soft">{t("helpStep", { step: step + 1, total: STEPS.length })}</p>
+            <p className="font-bold">{t(STEPS[step])}</p>
+          </div>
         </div>
         <div className="grid gap-3">
           {step < STEPS.length - 1 && (

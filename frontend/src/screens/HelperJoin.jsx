@@ -28,8 +28,8 @@ export default function HelperJoin() {
   }
 
   return (
-    <Layout title={t("helperTitle")} back={null} voice="helper"
-            hero={<NeedleBox className="mx-auto w-36" fill={0.75} />}>
+    <Layout title={t("helperTitle")} back={null} nav={false} voice="helper"
+            hero={<NeedleBox className="mx-auto w-48" fill={0.75} />}>
       <p>{lines.helper[lang]}</p>
       {note && <Note key={note} good={note === "remindOn"}>{t(note === "notAllowed" ? "remindBlocked" : note)}</Note>}
       <Button variant="main" onClick={join}>

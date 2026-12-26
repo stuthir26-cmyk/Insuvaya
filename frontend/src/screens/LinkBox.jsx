@@ -35,13 +35,15 @@ export default function LinkBox() {
 
   return (
     <Layout title={t("linkTitle")} voice="link"
-            hero={<NeedleBox className="mx-auto w-36" fill={0} />}>
-      <h2>{t("linkQuestion")}</h2>
-      <p className="text-center text-count font-bold" aria-live="polite">{needles}</p>
-      <div className="grid grid-cols-2 gap-4">
-        <Button className="justify-center px-3" onClick={() => setNeedles(Math.max(1, needles - 1))}><Minus aria-hidden="true" />{t("less")}</Button>
-        <Button className="justify-center px-3" onClick={() => setNeedles(Math.min(70, needles + 1))}><Plus aria-hidden="true" />{t("more")}</Button>
-      </div>
+            hero={<NeedleBox className="mx-auto w-44" fill={0} />}>
+      <section className="pearl rounded-[20px] p-4">
+        <h2 className="text-center">{t("linkQuestion")}</h2>
+        <p className="my-3 text-center text-[2.4rem] leading-tight font-bold" aria-live="polite">{needles}</p>
+        <div className="grid grid-cols-2 gap-3">
+          <Button className="px-3" onClick={() => setNeedles(Math.max(1, needles - 1))}><Minus aria-hidden="true" />{t("less")}</Button>
+          <Button className="px-3" onClick={() => setNeedles(Math.min(70, needles + 1))}><Plus aria-hidden="true" />{t("more")}</Button>
+        </div>
+      </section>
       {problem && <Note key={problem}>{t(problem)}</Note>}
       <Button variant="main" onClick={link}><ArrowRight aria-hidden="true" />{t("linkButton")}</Button>
     </Layout>

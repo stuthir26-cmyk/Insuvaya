@@ -1,12 +1,14 @@
-// The return shops. The person's location never leaves the phone.
+// The return shops, on a map and in a list. Our server never gets the location.
 import { LocateFixed, Navigation, Phone, RotateCw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "../api.js";
 import Layout from "../components/Layout.jsx";
 import Note from "../components/Note.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { useLanguage } from "../language.jsx";
+
+const ShopMap = lazy(() => import("../components/ShopMap.jsx"));
 
 export const path = "/shops";
 
@@ -28,6 +30,9 @@ export default function Shops() {
   const [me, setMe] = useState();
   const [place, setPlace] = useState(""); // finding, denied or lost
 
+  const [chosen, setChosen] = useState();
+  const [mapFailed, setMapFailed] = useState(false);
+
   const load = () => api("/shops").then(setShops).catch(() => setFailed(true));
 
   function findMe() {
@@ -46,9 +51,15 @@ export default function Shops() {
       .then((answer) => { if (answer.state === "granted") findMe(); }).catch(() => {});
   }, []);
 
-  const list = me && shops
+  const list = useMemo(() => (me && shops
     ? shops.map((shop) => ({ ...shop, km: distance(me, shop) })).sort((a, b) => a.km - b.km)
-    : shops;
+    : shops), [me, shops]);
+
+  function choose(id) {
+    setChosen(id);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`shop-${id}`)?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  }
 
   return (
     <Layout title={t("shopsTitle")} voice="shops"
@@ -68,13 +79,28 @@ export default function Shops() {
         </>
       )}
       {shops?.length === 0 && <p>{t("shopsNone")}</p>}
-      {list?.map((shop) => (
-        <Reveal as="section" className="pearl rounded-[28px] p-5" key={shop.id}>
-          <h2>{shop.name[lang]}</h2>
-          {isDemo(shop) && <p className="font-bold text-tide">{t("demoShop")}</p>}
-          <p>{shop.address}</p>
-          {shop.km !== undefined && <p className="font-bold">{t("shopsKm", { km: shop.km.toFixed(1) })}</p>}
-          <div className="mt-4 grid gap-3">
+      {list?.length > 0 && !mapFailed && (
+        <>
+          <Suspense fallback={<p role="status">{t("thinking")}</p>}>
+            <ShopMap shops={list} me={me} chosen={chosen} onChoose={choose} onProblem={() => setMapFailed(true)} />
+          </Suspense>
+          <p>{t("mapHint")}</p>
+        </>
+      )}
+      {mapFailed && <Note>{t("mapFailed")}</Note>}
+      {list?.map((shop, i) => (
+        <Reveal as="section" key={shop.id}
+                className={`pearl rounded-[20px] p-4 ${chosen === shop.id ? "outline-4 outline-gold" : ""}`}>
+          <div id={`shop-${shop.id}`} className="flex gap-4">
+            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-navy font-bold text-white">{i + 1}</span>
+            <div>
+              <h2>{shop.name[lang]}</h2>
+              {shop.km !== undefined && <p className="font-bold text-blue">{t("shopsKm", { km: shop.km.toFixed(1) })}</p>}
+              <p>{shop.address}</p>
+              {isDemo(shop) && <p className="mt-1 w-fit rounded-lg bg-sky px-2 font-semibold">{t("demoShop")}</p>}
+            </div>
+          </div>
+          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(7.2rem,1fr))] gap-2 [&>a]:gap-2 [&>a]:px-2">
             <Button asChild><a href={`tel:${shop.phone}`}><Phone aria-hidden="true" />{t("call")}</a></Button>
             <Button asChild>
               <a target="_blank" rel="noreferrer"

@@ -77,9 +77,9 @@ export default function Pharmacy() {
 
   if (!signedIn) {
     return (
-      <Layout title={t("pharmacyTitle")} back={null}>
+      <Layout title={t("pharmacyTitle")} back={null} nav={false} voice="pharmacy" hero={<p>{t("pharmacyHint")}</p>}>
         {message}
-        <form className="grid gap-3" onSubmit={signIn}>
+        <form className="pearl grid gap-3 rounded-[20px] p-4" onSubmit={signIn}>
           <label htmlFor="shop">{t("shopId")}</label>
           <input id="shop" className="field" required value={shop.id}
                  onChange={(e) => setShop({ ...shop, id: e.target.value.trim().toUpperCase() })} />
@@ -93,7 +93,7 @@ export default function Pharmacy() {
   }
 
   return (
-    <Layout key="counter" title={t("pharmacyTitle")} back={null}
+    <Layout key="counter" title={t("pharmacyTitle")} back={null} nav={false} voice="pharmacy"
             hero={scanning && (
               <Suspense fallback={<p>{t("thinking")}</p>}>
                 <CodeScanner onText={scanned} onProblem={() => { setScanning(false); setNote("noCamera"); }} />
@@ -110,7 +110,7 @@ export default function Pharmacy() {
         <Button variant={box ? "main" : "pearl"}><Check aria-hidden="true" />{t("markReceived")}</Button>
       </form>
 
-      <form className="pearl mt-4 grid gap-3 rounded-[28px] p-5" onSubmit={redeem}>
+      <form className="pearl mt-4 grid gap-3 rounded-[20px] p-4" onSubmit={redeem}>
         <label htmlFor="voucher">{t("voucherCode")}</label>
         <input id="voucher" className="field" required value={voucher} onChange={(e) => setVoucher(e.target.value)} />
         <Button><TicketCheck aria-hidden="true" />{t("useVoucher")}</Button>

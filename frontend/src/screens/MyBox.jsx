@@ -1,5 +1,5 @@
 // How full the box is and what to do next, using Nimit's, Satya's and Stuthi's data.
-import { Bell, CalendarClock, Check, PackageCheck, QrCode, RotateCw, Route, Store } from "lucide-react";
+import { Bell, CalendarClock, Check, PackageCheck, QrCode, RotateCw, Route, ShieldCheck, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ export default function MyBox() {
 
   const { state, level } = box;
   return (
-    <Layout title={t("myBox")} voice="mybox" hero={<BoxStatus box={box} />}>
+    <Layout title={t("myBox")} voice="mybox" hero={<BoxStatus box={box} bar />}>
       {note && <Note key={note} good={note !== "tryAgain"}>{t(note)}</Note>}
       {discount?.code && <Discount {...discount} />}
       {(state === "offline" || state === "problem") && (
@@ -61,7 +61,9 @@ export default function MyBox() {
       {(state === "linked" || state === "returned") && (
         <Button asChild><Link to="/trail"><Route aria-hidden="true" />{t("seeTrail")}</Link></Button>
       )}
-      {state === "linked" && <p>{t("keepSafe")}</p>}
+      {state === "linked" && (
+        <p className="flex items-center gap-3"><ShieldCheck aria-hidden="true" className="size-[1.4em] shrink-0 text-blue" />{t("keepSafe")}</p>
+      )}
     </Layout>
   );
 }
