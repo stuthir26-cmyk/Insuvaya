@@ -1,5 +1,5 @@
 // Words float up one after another. The second sentence gets the second colour.
-export default function FloatText({ text, second = "text-gold" }) {
+export default function FloatText({ text, second = "text-blue" }) {
   const sentences = text.split(/(?<=[.?!])\s+/);
   let count = 0;
   return sentences.map((sentence, i) => (

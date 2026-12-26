@@ -5,8 +5,8 @@ export default function Note({ good = false, children }) {
   const Icon = good ? CircleCheck : CircleAlert;
   return (
     <p role={good ? "status" : "alert"}
-       className="shown flex gap-3 rounded-[20px] border-2 border-tide bg-white p-4 text-ink">
-      <Icon aria-hidden="true" className="mt-[0.1em] size-[1.3em] shrink-0 text-tide" />
+       className={`shown flex gap-3 rounded-2xl border-2 px-4 py-3 text-ink ${good ? "border-blue bg-white" : "border-gold bg-amber"}`}>
+      <Icon aria-hidden="true" className="mt-[0.1em] size-[1.3em] shrink-0" />
       <span>{children}</span>
     </p>
   );

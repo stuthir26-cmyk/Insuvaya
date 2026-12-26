@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs><linearGradient id="g"><stop offset="0" stop-color="#c48d28"/><stop offset=".3" stop-color="#fff3c9"/><stop offset=".55" stop-color="#e6b64a"/><stop offset="1" stop-color="#b9831f"/></linearGradient></defs>
-  <rect width="100" height="100" rx="20" fill="#0a3540"/>
-  <path d="M26 38h48l-5 44H31z" fill="#eaf4f6"/>
-  <path d="M27.700 53h44.600L69 82H31z" fill="url(#g)"/>
-  <rect x="20" y="22" width="60" height="16" rx="6" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#141d30"/>
+  <path d="M130 210H382L368 384Q366 404 346 404H166Q146 404 144 384Z" fill="#f7fafd"/>
+  <rect x="108" y="136" width="296" height="66" rx="18" fill="#6c9bdc"/>
+  <path d="M256 250v104M204 302h104" stroke="#f2bf5a" stroke-width="34" stroke-linecap="round"/>
 </svg>

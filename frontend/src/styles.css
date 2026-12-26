@@ -12,33 +12,34 @@
   descent-override: 40%;
 }
 
-/* The whole look starts here: peacock silk, pearl cards and the golden needle
-   box. Gold is for the box and the one main button. Red is only for needle
-   prick help. To change the main colour, change "deep", "tide" and "mist"
-   here, and the colours in assets/silk.svg. */
+/* The whole look starts here: soft blue pages, white cards, navy bars and one
+   golden button. Red is only for needle prick help. Change the colours here. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-deep: #0a3540;
-  --color-tide: #1f6173;
-  --color-mist: #d5e3e7;
-  --color-pearl: #f4f8fa;
-  --color-ink: #0c2f39;
-  --color-soft: #38545d;
-  --color-gold: #f0cf86;
-  --color-line: #5f7d87;
-  --color-red: #b3261e;
+  --color-navy: #141d30;
+  --color-blue: #2459a6;
+  --color-sky: #d8e6f9;
+  --color-mist: #e3ebf5;
+  --color-pearl: #f7fafd;
+  --color-ink: #141d30;
+  --color-soft: #43516a;
+  --color-gold: #f2bf5a;
+  --color-amber: #fdeec8;
+  --color-line: #6b7c97;
+  --color-red: #a81c16;
+  --color-blush: #fde5e4;
 
   --font-sans: "Kannada", system-ui, sans-serif;
 
-  /* Sizes grow with the A+ button. 1rem is 20px at the normal size. */
+  /* Sizes grow with the A+ button. 1rem is 18px at the normal size. */
   --text-base: 1rem;
   --text-base--line-height: 1.5;
-  --text-button: 1.1rem;
+  --text-button: 1rem;
   --text-button--line-height: 1.35;
-  --text-title: 1.5rem;
+  --text-title: 1.4rem;
   --text-title--line-height: 1.3;
-  --text-count: 2.1rem;
+  --text-count: 1.6rem;
   --text-count--line-height: 1.25;
 
   /* Gaps stay the same when text grows, so words get the space. */
@@ -46,36 +47,43 @@
 }
 
 @layer base {
-  body { color: var(--color-ink); background: var(--color-mist); line-height: 1.5; }
+  body { color: var(--color-ink); background: var(--color-mist); line-height: 1.45; }
   h1 { font-size: var(--text-title); line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
-  h2 { font-size: var(--text-button); line-height: 1.35; font-weight: 700; }
+  h2 { font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
   button { cursor: pointer; }
+  html { scroll-padding-bottom: 90px; } /* keeps things clear of the bottom bar */
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-  .on-silk :focus-visible { outline-color: var(--color-white); }
 }
 
 @layer components {
   /* ---- Materials ---- */
-  .kolam { background: url("./assets/kolam.svg") var(--color-mist); }
-  .silk { position: relative; overflow: hidden; background: var(--color-deep); color: var(--color-white); }
-  .silk > .folds {
-    position: absolute; inset: -8% auto -8% 0; width: 300%;
-    background: url("./assets/silk.svg") 0 0 / 50% 100% repeat-x;
-    animation: drift 46s linear infinite;
+  .page { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(180deg, #edf3fa 0%, var(--color-mist) 45%, #eef3f9 100%); }
+  .waves {
+    position: absolute; left: 0; z-index: -1; width: 200%; height: 210px; pointer-events: none;
+    background: url("./assets/waves.svg") 0 0 / 50% 100% repeat-x;
+    mask-image: linear-gradient(transparent, #000 25%, #000 55%, transparent);
+    animation: drift 40s linear infinite;
   }
   .gold {
     color: var(--color-ink);
-    background: linear-gradient(115deg, #e2b552 0%, #fbe9b6 32%, #ecc667 58%, #f8dd98 80%, #d9a945 100%);
-    box-shadow: inset 0 1px 0 #fff7dc, 0 6px 16px #0a354033;
+    background: linear-gradient(180deg, #f8cf7c 0%, var(--color-gold) 55%, #eab24a 100%);
+    box-shadow: inset 0 1px 0 #ffe9b8, 0 6px 14px #8a62102e;
   }
   .pearl {
     color: var(--color-ink);
-    background: linear-gradient(135deg, #ffffff 0%, #eef3f7 48%, #ffffff 70%, #e3ebf0 100%);
-    box-shadow: inset 0 0 0 1.5px #ffffff, 0 6px 18px #0a354024;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%);
+    box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 0 1px #b9c8de, 0 6px 16px #2a4a7a1f;
+  }
+  /* Looks like a blurry camera picture, for the scan page. */
+  .camera-view {
+    background:
+      radial-gradient(circle at 50% 45%, #cfc8c0 0%, transparent 55%),
+      linear-gradient(165deg, #aeb6bf 0%, #8f8a86 55%, #6f6a68 100%);
+    box-shadow: inset 0 0 40px #3b38365c, 0 8px 22px #2a4a7a33;
   }
   .field {
-    width: 100%; min-height: 60px; padding: 10px 16px; border-radius: 14px;
-    background: var(--color-white); border: 2px solid var(--color-line);
+    width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 12px;
+    background: var(--color-white); border: 1.5px solid var(--color-line);
   }
 
   /* A light passes over the gold once, when the screen opens. */
@@ -98,8 +106,6 @@
   .page-in { animation: fade 0.35s both ease-out; }
   .bob { animation: bob 5.5s infinite ease-in-out; }
   .bob-shadow { animation: bob-shadow 5.5s infinite ease-in-out; transform-origin: center; transform-box: fill-box; }
-  .hover-text { animation: hover-text 7s 1.2s infinite ease-in-out; }
-  .ghost { animation: ghost 24s infinite alternate ease-in-out; }
   .liquid { transform: translateY(calc(var(--rise) * -1)); animation: fill-up 1.5s 0.25s both cubic-bezier(0.2, 0.7, 0.2, 1); }
   .ripple { animation: ripple 4s linear infinite; }
   .lid-shine { animation: lid-shine 6s 1.5s infinite ease-in-out; }
@@ -109,20 +115,37 @@
   .typing > :nth-child(2) { animation-delay: 0.15s; }
   .typing > :nth-child(3) { animation-delay: 0.3s; }
 
+  .grow { transform-origin: left; animation: grow 1.4s 0.3s both cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .pulse { animation: pulse 2.4s infinite ease-in-out; }
+
   /* Used by Reveal.jsx for things further down a long page. */
   .waiting { opacity: 0; }
   .shown, .rise > .shown { animation: float-up 0.5s both cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
 
+/* ---- Map ----
+   Outside the layers above, so it wins over Leaflet's own styles. */
+.leaflet-container.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-tooltip { font-size: 0.9rem; font-weight: 700; color: var(--color-ink); }
+.leaflet-container.leaflet-container .leaflet-bar a { width: 48px; height: 48px; line-height: 48px; font-size: 1.4rem; color: var(--color-ink); }
+.leaflet-container .leaflet-control-attribution { font-size: 12px; }
+.pin {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--color-navy); color: var(--color-white); border: 3px solid var(--color-white); box-shadow: 0 3px 8px #141d3066; font-weight: 700;
+}
+.pin > span { transform: rotate(45deg); }
+.pin.chosen { background: var(--color-gold); color: var(--color-ink); }
+.me-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--color-blue); border: 4px solid var(--color-white); box-shadow: 0 0 0 8px #2459a640; }
+
 @keyframes fade { from { opacity: 0; } }
 @keyframes float-up { from { opacity: 0; transform: translateY(26px); } }
 @keyframes drift { to { transform: translateX(-50%); } }
 @keyframes sweep { to { transform: translateX(100%); } }
-@keyframes bob { 50% { transform: translateY(-9px) rotate(1.500deg); } }
+@keyframes bob { 50% { transform: translateY(-9px) rotate(1deg); } }
 @keyframes bob-shadow { 50% { transform: scale(0.86); opacity: 0.6; } }
-@keyframes hover-text { 50% { transform: translateY(-4px); } }
-@keyframes ghost { from { transform: translateX(4%); } to { transform: translateX(-22%); } }
 @keyframes fill-up { from { transform: translateY(0); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
 @keyframes ripple { to { transform: translateX(-80px); } }
 @keyframes lid-shine { 0%, 60% { transform: translateX(-90px); } 100% { transform: translateX(230px); } }
 @keyframes scan-line { from { top: 12%; } to { top: 86%; } }

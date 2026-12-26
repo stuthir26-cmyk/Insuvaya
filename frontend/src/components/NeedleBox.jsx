@@ -1,26 +1,27 @@
-// Insuvaya's own picture: a golden needle box, filling up to its return line.
-// It is only a picture. The screen must always say the same thing in words.
+// Insuvaya's own picture: a clear needle box with a blue lid, filling up to its
+// return line. It is only a picture. The screen must always say it in words.
 import { useEffect, useId, useRef } from "react";
 
-const TOP = 66;
-const BOTTOM = 214;
+const TOP = 84;
+const BOTTOM = 190;
 const ROOM = BOTTOM - TOP;
 const RETURN_LINE = 0.75; // same as FULL_LEVEL in backend/app/estimate.py
-const BODY = `M34 ${TOP} L46 202 Q47 220 100 220 Q153 220 154 202 L166 ${TOP} Z`;
-const LID = "M22 40 V58 Q22 76 100 76 Q178 76 178 58 V40 Z";
+const FRONT = "M30 80 H190 L184 180 Q183 192 171 192 H49 Q37 192 36 180 Z";
+const SIDE = "M190 80 L230 56 L223 154 Q222 160 217 163 L180 190 Q184 186 184 180 Z";
 
+// The square code that is printed on every box.
 function Sticker() {
   const corner = (x, y) => (
     <g key={`${x}-${y}`}>
-      <rect x={x} y={y} width="16" height="16" fill="none" stroke="#0a3540" strokeWidth="4" />
+      <rect x={x} y={y} width="16" height="16" fill="none" stroke="#141d30" strokeWidth="4" />
       <rect x={x + 6} y={y + 6} width="4" height="4" />
     </g>
   );
   return (
-    <g fill="#0a3540">
-      <rect x="64" y="104" width="72" height="72" rx="8" fill="#ffffff" />
-      {corner(74, 114)}{corner(110, 114)}{corner(74, 150)}
-      <path d="M110 148h8v8h-8z M122 148h6v6h-6z M116 160h6v8h-6z M124 158h4v10h-4z M97 114h6v8h-6z M97 130h6v6h-6z M74 137h8v6h-8z M90 137h12v6H90z" />
+    <g fill="#141d30">
+      <rect x="74" y="98" width="72" height="72" rx="8" fill="#ffffff" />
+      {corner(84, 108)}{corner(120, 108)}{corner(84, 144)}
+      <path d="M120 142h8v8h-8z M132 142h6v6h-6z M126 154h6v8h-6z M134 152h4v10h-4z M107 108h6v8h-6z M107 124h6v6h-6z M84 131h8v6h-8z M100 131h12v6h-12z" />
     </g>
   );
 }
@@ -32,6 +33,7 @@ export default function NeedleBox({ fill, sticker = false, tick = false, classNa
   const known = fill !== undefined;
   const part = Math.min(1, Math.max(0, fill ?? 0));
   const line = BOTTOM - ROOM * RETURN_LINE;
+  const plain = !sticker && !tick;
 
   // The box leans a little towards the finger or the mouse.
   useEffect(() => {
@@ -45,48 +47,57 @@ export default function NeedleBox({ fill, sticker = false, tick = false, classNa
 
   return (
     <div ref={tilt} className={`tilt ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 200 250" className="block w-full overflow-visible">
+      <svg viewBox="0 0 260 220" className="block w-full overflow-visible">
         <defs>
-          <linearGradient id={`${id}g`}>
-            <stop offset="0" stopColor="#8f6415" /><stop offset=".16" stopColor="#e9bd55" />
-            <stop offset=".3" stopColor="#fff3c9" /><stop offset=".46" stopColor="#e6b64a" />
-            <stop offset=".72" stopColor="#c48d28" /><stop offset=".86" stopColor="#f4d584" />
-            <stop offset="1" stopColor="#8a5f12" />
+          <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#8fb6ea" /><stop offset="1" stopColor="#3f78c4" />
           </linearGradient>
-          <linearGradient id={`${id}w`}>
-            <stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset=".25" stopColor="#fff" stopOpacity=".12" />
-            <stop offset=".8" stopColor="#fff" stopOpacity=".1" /><stop offset="1" stopColor="#fff" stopOpacity=".42" />
+          <linearGradient id={`${id}w`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".5" stopColor="#dfeaf8" stopOpacity=".7" />
+            <stop offset="1" stopColor="#fff" stopOpacity=".85" />
           </linearGradient>
-          <clipPath id={`${id}b`}><path d={BODY} /></clipPath>
-          <clipPath id={`${id}l`}><path d={`${LID} M22 40a78 18 0 0 1 156 0a78 18 0 0 1 -156 0Z`} /></clipPath>
+          <linearGradient id={`${id}t`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#a9c8f2" /><stop offset=".55" stopColor="#6c9bdc" /><stop offset="1" stopColor="#4b7fca" />
+          </linearGradient>
+          <clipPath id={`${id}b`}><path d={FRONT} /><path d={SIDE} /></clipPath>
+          <clipPath id={`${id}l`}><path d="M20 62 L64 32 H242 V50 L200 82 H20 Z" /></clipPath>
         </defs>
 
-        <ellipse className="bob-shadow" cx="100" cy="240" rx="58" ry="8" fill="#021a20" opacity=".45" />
+        <ellipse className="bob-shadow" cx="128" cy="206" rx="92" ry="9" fill="#2a4a7a" opacity=".28" />
         <g className="bob">
-          <path d={BODY} fill={`url(#${id}w)`} />
+          <path d={FRONT} fill={`url(#${id}w)`} /><path d={SIDE} fill="#cbdcf2" />
           <g clipPath={`url(#${id}b)`}>
             {part > 0 && (
-              <g className="liquid" style={{ "--rise": `${ROOM * part + 6}px` }}>
-                <rect x="20" y="220" width="160" height="170" fill={`url(#${id}g)`} />
-                <path className="ripple" fill={`url(#${id}g)`}
-                      d="M20 222 V218 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V222 Z" />
+              <g className="liquid" style={{ "--rise": `${ROOM * part + 4}px` }}>
+                <rect x="20" y="194" width="220" height="130" fill={`url(#${id}g)`} />
+                <path className="ripple" fill="#8fb6ea" d="M0 197 V192 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V197 Z" />
               </g>
             )}
-            <path d="M52 70 L62 214 H72 L64 70 Z" fill="#fff" opacity=".35" />
+            <path d={SIDE} fill="#1b3a6b" opacity=".16" />
+            <path d="M44 84 L50 190 H60 L55 84 Z" fill="#fff" opacity=".55" />
           </g>
-          <path d={BODY} fill="none" stroke="#eaf4f6" strokeWidth="3" strokeLinejoin="round" />
-          {known && (
-            <path d={`M20 ${line}H180`} stroke="#fff" strokeWidth="4" strokeDasharray="11 7" strokeLinecap="round" />
+          <path d={`${FRONT} ${SIDE}`} fill="none" stroke="#6d8fc0" strokeWidth="2.5" strokeLinejoin="round" />
+          {known && <path d={`M26 ${line}H192`} stroke="#141d30" strokeWidth="3.5" strokeDasharray="10 7" strokeLinecap="round" />}
+          {plain && (
+            <g>
+              <rect x="86" y="112" width="48" height="48" rx="12" fill="#fff" stroke="#6d8fc0" strokeWidth="2" />
+              <path d="M110 122v28M96 136h28" stroke="#2459a6" strokeWidth="9" strokeLinecap="round" />
+            </g>
           )}
           {sticker && <Sticker />}
-          {tick && <path d="M68 142l22 22 44-48" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />}
+          {tick && (
+            <g>
+              <circle cx="110" cy="136" r="33" fill="#2459a6" />
+              <path d="M95 137l11 11 21-23" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          )}
 
-          <path d={LID} fill={`url(#${id}g)`} />
-          <ellipse cx="100" cy="40" rx="78" ry="18" fill={`url(#${id}g)`} />
-          <ellipse cx="100" cy="39" rx="70" ry="14" fill="#f6da90" />
-          <ellipse cx="100" cy="38" rx="28" ry="6" fill="#0a3540" />
+          <path d="M20 62 L64 32 H242 L200 62 Z" fill={`url(#${id}t)`} />
+          <path d="M20 62 H200 V76 Q200 82 194 82 H26 Q20 82 20 76 Z" fill="#4b7fca" />
+          <path d="M200 62 L242 32 V48 L200 80 Z" fill="#345f9f" />
+          <ellipse cx="131" cy="47" rx="30" ry="6.5" fill="#1b3358" />
           <g clipPath={`url(#${id}l)`}>
-            <path className="lid-shine" d="M0 10 H26 L6 86 H-20 Z" fill="#fff" opacity=".7" />
+            <path className="lid-shine" d="M0 10 H26 L6 96 H-20 Z" fill="#fff" opacity=".5" />
           </g>
         </g>
       </svg>

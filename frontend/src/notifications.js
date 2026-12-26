@@ -16,3 +16,16 @@ export async function turnOnNotifications(sendTo, lang) {
   });
   await api(sendTo, { body: { ...phone.toJSON(), lang } });
 }
+
+// This phone's notification address, or nothing when reminders are off.
+async function current() {
+  const worker = await navigator.serviceWorker?.getRegistration("/sw.js");
+  return worker?.pushManager?.getSubscription();
+}
+
+export const notificationsAreOn = async () => Boolean(await current());
+
+// The server forgets this phone the next time it tries to send a reminder.
+export async function turnOffNotifications() {
+  await (await current())?.unsubscribe();
+}

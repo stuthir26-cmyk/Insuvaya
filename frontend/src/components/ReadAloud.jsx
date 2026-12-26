@@ -1,4 +1,4 @@
-// The button at the bottom of every screen. Siri's Layout shows it.
+// The button at the top right of every screen. Siri's Layout shows it.
 import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -45,9 +45,9 @@ export default function ReadAloud({ voice, text }) {
   }
 
   return (
-    <footer>
-      <Button onClick={play}><Volume2 aria-hidden="true" />{t("readAloud")}</Button>
+    <div className="ml-auto max-w-full">
+      <Button size="small" className="ml-auto" onClick={play}><Volume2 aria-hidden="true" />{t("readAloud")}</Button>
       {missing && <p role="alert" className="mt-2">{t("noVoice")}</p>}
-    </footer>
+    </div>
   );
 }
