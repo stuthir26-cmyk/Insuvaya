@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
 from app import routers
 from app.db import connect, create_tables
@@ -38,8 +38,12 @@ def health():
 def website(path: str):
     """On the live site, this server also sends out Siri's web pages."""
     file = (WEBSITE / path).resolve()
-    if path.startswith("api/") or not WEBSITE.exists():
+    page = WEBSITE.resolve() / "index.html"
+    if path.startswith("api/") or not page.exists():
         raise HTTPException(404, "Not found")
-    if file.is_file() and file.is_relative_to(WEBSITE.resolve()):
+    if file != page and file.is_file() and file.is_relative_to(page.parent):
         return FileResponse(file)
-    return FileResponse(WEBSITE / "index.html")
+    if path.startswith("assets/"):
+        raise HTTPException(404, "Not found")  # a script from an older version
+    # Browsers must not keep this page. An old copy asks for scripts that are gone.
+    return HTMLResponse(page.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
